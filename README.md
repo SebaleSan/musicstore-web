@@ -24,7 +24,7 @@ music-store-web/
         │   ├── footer/        Pie de página
         │   └── order-history/ Historial de compras
         ├── guards/            auth, customer y admin
-        ├── interceptors/      Agrega las credenciales a las peticiones /api
+        ├── interceptors/      Agrega el token JWT a las peticiones /api
         ├── models/            Album, Profile, CartItem, Order
         ├── pages/             Una carpeta por pantalla
         ├── services/          auth, account, album, cart, order
@@ -71,7 +71,7 @@ El front aplica **Singleton** y **Observer**:
 | Dato | Origen | Almacenamiento en el front |
 |---|---|---|
 | Álbumes | Microservicio `album` | Arreglos en `signal` dentro de cada página |
-| Sesión | Microservicio `user` (`POST /api/auth/login`) | `sessionStorage`; se borra al cerrar la pestaña |
+| Sesión | Microservicio `user` (`POST /api/auth/login`) | Token JWT, su expiración y el perfil en `sessionStorage`; la contraseña no se guarda. Se borra al cerrar la pestaña, al vencer el token o al recibir un 401 |
 | Carrito | Front | Arreglo en `localStorage`, una clave por usuario |
 | Compras | Front | Arreglo en `localStorage`, una clave por usuario |
 
