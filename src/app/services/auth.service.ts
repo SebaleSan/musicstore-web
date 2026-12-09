@@ -1,11 +1,12 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
-import { Profile } from '../models/profile';
+import { Observable, map, tap } from 'rxjs';
+import { LoginResponse, Profile } from '../models/profile';
 
 interface Session {
   profile: Profile;
   token: string;
+  expiresAt: string;
 }
 
 const STORAGE_KEY = 'music-store-session';
@@ -22,24 +23,21 @@ export class AuthService {
   readonly isAdmin = computed(() => this.profile()?.role === 'ADMIN');
   readonly authorization = computed(() => {
     const session = this.session();
-    return session ? `Basic ${session.token}` : null;
+    return session ? `Bearer ${session.token}` : null;
   });
 
   login(username: string, password: string): Observable<Profile> {
-    const token = this.encode(username, password);
-    const headers = new HttpHeaders({ Authorization: `Basic ${token}` });
-    return this.http
-      .post<Profile>('/api/auth/login', null, { headers })
-      .pipe(tap(profile => this.save({ profile, token })));
+    return this.http.post<LoginResponse>('/api/auth/login', { username, password }).pipe(
+      tap(response => this.save({ profile: response.user, token: response.token, expiresAt: response.expiresAt })),
+      map(response => response.user),
+    );
   }
 
-  updateSession(profile: Profile, newPassword?: string): void {
+  updateSession(profile: Profile): void {
     const current = this.session();
-    if (!current) {
-      return;
+    if (current) {
+      this.save({ ...current, profile });
     }
-    const token = newPassword ? this.encode(profile.username, newPassword) : current.token;
-    this.save({ profile, token });
   }
 
   logout(): void {
@@ -58,14 +56,14 @@ export class AuthService {
   private restore(): Session | null {
     try {
       const stored = sessionStorage.getItem(STORAGE_KEY);
-      return stored ? JSON.parse(stored) : null;
+      const session: Session | null = stored ? JSON.parse(stored) : null;
+      if (session && Date.parse(session.expiresAt) > Date.now()) {
+        return session;
+      }
+      sessionStorage.removeItem(STORAGE_KEY);
+      return null;
     } catch {
       return null;
     }
-  }
-
-  private encode(username: string, password: string): string {
-    const bytes = new TextEncoder().encode(`${username}:${password}`);
-    return btoa(String.fromCharCode(...bytes));
   }
 }

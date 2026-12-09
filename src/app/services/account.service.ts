@@ -18,6 +18,6 @@ export class AccountService {
   updateProfile(request: ProfileUpdateRequest): Observable<Profile> {
     return this.http
       .put<Profile>('/api/auth/profile', request)
-      .pipe(tap(profile => this.auth.updateSession(profile, request.password)));
+      .pipe(tap(profile => this.auth.updateSession(profile)));
   }
 }

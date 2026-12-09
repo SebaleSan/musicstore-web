@@ -7,6 +7,12 @@ export interface Profile {
   role: Role;
 }
 
+export interface LoginResponse {
+  token: string;
+  expiresAt: string;
+  user: Profile;
+}
+
 export interface RegisterRequest {
   username: string;
   email: string;
