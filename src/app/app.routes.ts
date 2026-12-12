@@ -58,5 +58,11 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     loadComponent: () => import('./pages/admin-albums/admin-albums.page').then(m => m.AdminAlbumsPage),
   },
+  {
+    path: 'admin/orders',
+    title: 'Gestión de pedidos | Music Store',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./pages/admin-orders/admin-orders.page').then(m => m.AdminOrdersPage),
+  },
   { path: '**', redirectTo: '' },
 ];
