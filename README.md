@@ -73,9 +73,9 @@ El front aplica **Singleton** y **Observer**:
 | Álbumes | Microservicio `album` | Arreglos en `signal` dentro de cada página |
 | Sesión | Microservicio `user` (`POST /api/auth/login`) | Token JWT, su expiración y el perfil en `sessionStorage`; la contraseña no se guarda. Se borra al cerrar la pestaña, al vencer el token o al recibir un 401 |
 | Carrito | Front | Arreglo en `localStorage`, una clave por usuario |
-| Compras | Front | Arreglo en `localStorage`, una clave por usuario |
+| Compras | Microservicio `order` (`POST /api/orders`, `GET /api/orders/mine`) | No se guardan; "Mis compras" las consulta al abrir la pestaña |
 
-La compra es simulada: no hay pasarela de pago ni se descuenta stock en el microservicio. La recuperación de contraseña también es simulada y no envía correos.
+Al confirmar la compra, el microservicio `order` registra el pedido y descuenta el stock en `album`. Si falta stock o un álbum ya no existe, el checkout muestra el mensaje del servidor y el carrito se mantiene. El pago es simulado: se elige tarjeta o transferencia y el servidor genera una referencia de pago, sin pasarela ni cobro. La recuperación de contraseña también es simulada y no envía correos.
 
 ### Validaciones
 
@@ -128,6 +128,7 @@ La aplicación queda en `http://localhost:4200`. El proxy de `proxy.conf.json` r
 |---|---|
 | `/api/albums` | `http://localhost:8080` |
 | `/api/auth`, `/api/users` | `http://localhost:8081` |
+| `/api/orders` | `http://localhost:8082` |
 
 ### Compilación
 
