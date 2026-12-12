@@ -2,7 +2,7 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { catchError, forkJoin, of } from 'rxjs';
-import { Order, PaymentMethod } from '../../models/order';
+import { Order, PAYMENT_METHOD_LABELS } from '../../models/order';
 import { AlbumService } from '../../services/album.service';
 import { OrderService } from '../../services/order.service';
 
@@ -17,7 +17,7 @@ export class OrderHistory {
   protected readonly covers = signal(new Map<number, string>());
   protected readonly loading = signal(true);
   protected readonly failed = signal(false);
-  protected readonly paymentLabels: Record<PaymentMethod, string> = { CARD: 'Tarjeta', TRANSFER: 'Transferencia' };
+  protected readonly paymentLabels = PAYMENT_METHOD_LABELS;
 
   constructor() {
     forkJoin({

@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Order, PaymentMethod } from '../../models/order';
+import { Order, PAYMENT_METHOD_LABELS, PaymentMethod } from '../../models/order';
 import { CartService } from '../../services/cart.service';
 import { OrderService } from '../../services/order.service';
 
@@ -51,10 +51,8 @@ export class CheckoutPage {
     'Magallanes y de la Antártica Chilena',
   ];
 
-  protected readonly paymentMethods: { value: PaymentMethod; label: string }[] = [
-    { value: 'CARD', label: 'Tarjeta' },
-    { value: 'TRANSFER', label: 'Transferencia' },
-  ];
+  protected readonly paymentMethods = (Object.keys(PAYMENT_METHOD_LABELS) as PaymentMethod[])
+    .map(value => ({ value, label: PAYMENT_METHOD_LABELS[value] }));
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     fullName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
