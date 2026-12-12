@@ -40,6 +40,7 @@ music-store-web/
 | Angular (componentes standalone, signals) | 21.2 |
 | Bootstrap | 5.3.9 |
 | TypeScript | 5.9 |
+| Vitest (pruebas unitarias, con jsdom y cobertura v8) | 4.1 |
 | Node.js | 22 o superior |
 
 ### Pantallas y acceso por rol
@@ -138,3 +139,37 @@ npm run build
 ```
 
 Los archivos quedan en `dist/music-store-web/browser`.
+
+### Pruebas unitarias
+
+Las pruebas usan Vitest con el builder `@angular/build:unit-test`. Cada servicio, guard, interceptor, validador, componente y página tiene su archivo `.spec.ts` junto al código. Los datos de prueba compartidos están en `src/testing/fixtures.ts`.
+
+```powershell
+npm test
+```
+
+Ejecuta las pruebas en modo observación y las repite al guardar un archivo.
+
+```powershell
+npm run test:coverage
+```
+
+Ejecuta las pruebas una vez y genera el reporte de cobertura en `coverage/music-store-web`: `index.html` para revisarlo en el navegador y `lcov.info` para SonarQube.
+
+### Análisis en SonarQube
+
+El análisis se ejecuta contra un SonarQube local en `http://localhost:9000`. La configuración está en `sonar-project.properties`: clave del proyecto `musicstore_web`, código en `src/app`, pruebas en los `*.spec.ts` y cobertura leída desde `coverage/music-store-web/lcov.info`. El token de análisis no se guarda en el repositorio; se define en la terminal antes de analizar.
+
+```powershell
+$env:SONAR_TOKEN = "<token de análisis>"
+```
+
+```powershell
+npm run test:coverage
+```
+
+```powershell
+npx @sonar/scan "-Dsonar.host.url=http://localhost:9000" "-Dsonar.token=$env:SONAR_TOKEN"
+```
+
+SonarQube no ejecuta las pruebas: importa el `lcov.info` de la última ejecución, por lo que la cobertura debe generarse antes de cada análisis.
