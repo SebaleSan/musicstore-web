@@ -56,6 +56,7 @@ music-store-web/
 | `/cart` | Carrito | No | Sí | No |
 | `/checkout` | Finalizar compra | No | Sí | No |
 | `/admin/albums` | Gestión del catálogo | No | No | Sí |
+| `/admin/orders` | Gestión de pedidos: todos los pedidos con su detalle | No | No | Sí |
 
 Los guards redirigen a `/login` si no hay sesión y al inicio si el rol no corresponde. La barra de navegación y el footer muestran solo las opciones del rol activo.
 
