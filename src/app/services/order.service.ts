@@ -14,6 +14,10 @@ export class OrderService {
     return this.http.post<Order>(this.url, request);
   }
 
+  findAll(): Observable<Order[]> {
+    return this.http.get<Order[]>(this.url);
+  }
+
   findMine(): Observable<Order[]> {
     return this.http.get<Order[]>(`${this.url}/mine`);
   }

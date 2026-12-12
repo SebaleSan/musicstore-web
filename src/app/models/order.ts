@@ -1,5 +1,10 @@
 export type PaymentMethod = 'CARD' | 'TRANSFER';
 
+export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  CARD: 'Tarjeta',
+  TRANSFER: 'Transferencia',
+};
+
 export interface ShippingInfo {
   fullName: string;
   phone: string;
