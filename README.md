@@ -24,7 +24,7 @@ music-store-web/
         │   ├── footer/        Pie de página
         │   └── order-history/ Historial de compras
         ├── guards/            auth, customer y admin
-        ├── interceptors/      Agrega las credenciales a las peticiones /api
+        ├── interceptors/      Agrega el token JWT a las peticiones /api
         ├── models/            Album, Profile, CartItem, Order
         ├── pages/             Una carpeta por pantalla
         ├── services/          auth, account, album, cart, order
@@ -40,6 +40,7 @@ music-store-web/
 | Angular (componentes standalone, signals) | 21.2 |
 | Bootstrap | 5.3.9 |
 | TypeScript | 5.9 |
+| Vitest (pruebas unitarias, con jsdom y cobertura v8) | 4.1 |
 | Node.js | 22 o superior |
 
 ### Pantallas y acceso por rol
@@ -56,6 +57,7 @@ music-store-web/
 | `/cart` | Carrito | No | Sí | No |
 | `/checkout` | Finalizar compra | No | Sí | No |
 | `/admin/albums` | Gestión del catálogo | No | No | Sí |
+| `/admin/orders` | Gestión de pedidos: todos los pedidos con su detalle | No | No | Sí |
 
 Los guards redirigen a `/login` si no hay sesión y al inicio si el rol no corresponde. La barra de navegación y el footer muestran solo las opciones del rol activo.
 
@@ -71,11 +73,11 @@ El front aplica **Singleton** y **Observer**:
 | Dato | Origen | Almacenamiento en el front |
 |---|---|---|
 | Álbumes | Microservicio `album` | Arreglos en `signal` dentro de cada página |
-| Sesión | Microservicio `user` (`POST /api/auth/login`) | `sessionStorage`; se borra al cerrar la pestaña |
+| Sesión | Microservicio `user` (`POST /api/auth/login`) | Token JWT, su expiración y el perfil en `sessionStorage`; la contraseña no se guarda. Se borra al cerrar la pestaña, al vencer el token o al recibir un 401 |
 | Carrito | Front | Arreglo en `localStorage`, una clave por usuario |
-| Compras | Front | Arreglo en `localStorage`, una clave por usuario |
+| Compras | Microservicio `order` (`POST /api/orders`, `GET /api/orders/mine`) | No se guardan; "Mis compras" las consulta al abrir la pestaña |
 
-La compra es simulada: no hay pasarela de pago ni se descuenta stock en el microservicio. La recuperación de contraseña también es simulada y no envía correos.
+Al confirmar la compra, el microservicio `order` registra el pedido y descuenta el stock en `album`. Si falta stock o un álbum ya no existe, el checkout muestra el mensaje del servidor y el carrito se mantiene. El pago es simulado: se elige tarjeta o transferencia y el servidor genera una referencia de pago, sin pasarela ni cobro. La recuperación de contraseña también es simulada y no envía correos.
 
 ### Validaciones
 
@@ -128,6 +130,7 @@ La aplicación queda en `http://localhost:4200`. El proxy de `proxy.conf.json` r
 |---|---|
 | `/api/albums` | `http://localhost:8080` |
 | `/api/auth`, `/api/users` | `http://localhost:8081` |
+| `/api/orders` | `http://localhost:8082` |
 
 ### Compilación
 
@@ -136,3 +139,37 @@ npm run build
 ```
 
 Los archivos quedan en `dist/music-store-web/browser`.
+
+### Pruebas unitarias
+
+Las pruebas usan Vitest con el builder `@angular/build:unit-test`. Cada servicio, guard, interceptor, validador, componente y página tiene su archivo `.spec.ts` junto al código. Los datos de prueba compartidos están en `src/testing/fixtures.ts`.
+
+```powershell
+npm test
+```
+
+Ejecuta las pruebas en modo observación y las repite al guardar un archivo.
+
+```powershell
+npm run test:coverage
+```
+
+Ejecuta las pruebas una vez y genera el reporte de cobertura en `coverage/music-store-web`: `index.html` para revisarlo en el navegador y `lcov.info` para SonarQube.
+
+### Análisis en SonarQube
+
+El análisis se ejecuta contra un SonarQube local en `http://localhost:9000`. La configuración está en `sonar-project.properties`: clave del proyecto `musicstore_web`, código en `src/app`, pruebas en los `*.spec.ts` y cobertura leída desde `coverage/music-store-web/lcov.info`. El token de análisis no se guarda en el repositorio; se define en la terminal antes de analizar.
+
+```powershell
+$env:SONAR_TOKEN = "<token de análisis>"
+```
+
+```powershell
+npm run test:coverage
+```
+
+```powershell
+npx @sonar/scan "-Dsonar.host.url=http://localhost:9000" "-Dsonar.token=$env:SONAR_TOKEN"
+```
+
+SonarQube no ejecuta las pruebas: importa el `lcov.info` de la última ejecución, por lo que la cobertura debe generarse antes de cada análisis.

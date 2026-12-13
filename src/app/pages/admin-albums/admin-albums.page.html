@@ -90,7 +90,7 @@
       } @else {
         <p class="text-body-secondary small">{{ albums().length }} álbumes en el catálogo</p>
         <div class="table-responsive">
-          <table class="table align-middle">
+          <table class="table table-sm align-middle">
             <thead>
               <tr>
                 <th scope="col">Álbum</th>
@@ -119,9 +119,11 @@
                   <td class="d-none d-md-table-cell">{{ album.genre }}</td>
                   <td class="text-end text-nowrap">{{ album.price | currency: 'CLP' : 'symbol-narrow' : '1.0-0' }}</td>
                   <td class="text-end" [class.text-danger]="album.stock === 0">{{ album.stock }}</td>
-                  <td class="text-end text-nowrap">
-                    <button type="button" class="btn btn-sm btn-outline-dark me-1" (click)="edit(album)">Editar</button>
-                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(album)">Eliminar</button>
+                  <td>
+                    <div class="d-flex flex-column flex-sm-row justify-content-end gap-1">
+                      <button type="button" class="btn btn-sm btn-outline-dark" (click)="edit(album)">Editar</button>
+                      <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(album)">Eliminar</button>
+                    </div>
                   </td>
                 </tr>
               } @empty {

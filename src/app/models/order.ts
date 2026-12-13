@@ -1,4 +1,9 @@
-import { CartItem } from './cart-item';
+export type PaymentMethod = 'CARD' | 'TRANSFER';
+
+export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  CARD: 'Tarjeta',
+  TRANSFER: 'Transferencia',
+};
 
 export interface ShippingInfo {
   fullName: string;
@@ -8,10 +13,27 @@ export interface ShippingInfo {
   region: string;
 }
 
+export interface OrderItem {
+  albumId: number;
+  title: string;
+  artist: string;
+  unitPrice: number;
+  quantity: number;
+}
+
 export interface Order {
   id: number;
-  date: string;
-  items: CartItem[];
+  username: string;
+  orderDate: string;
   total: number;
+  paymentMethod: PaymentMethod;
+  paymentReference: string;
   shipping: ShippingInfo;
+  items: OrderItem[];
+}
+
+export interface OrderRequest {
+  items: { albumId: number; quantity: number }[];
+  shipping: ShippingInfo;
+  paymentMethod: PaymentMethod;
 }

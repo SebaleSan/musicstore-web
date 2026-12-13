@@ -1,0 +1,11 @@
+.price {
+  color: var(--brand-blue);
+  font-weight: 700;
+}
+
+@media (min-width: 992px) {
+  .detail-card {
+    position: sticky;
+    top: 5rem;
+  }
+}
