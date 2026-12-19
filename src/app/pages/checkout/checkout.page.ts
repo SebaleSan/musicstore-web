@@ -3,11 +3,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Order, PAYMENT_METHOD_LABELS, PaymentMethod } from '../../models/order';
+import { Order } from '../../models/order';
 import { CartService } from '../../services/cart.service';
 import { OrderService } from '../../services/order.service';
 
-type Field = 'fullName' | 'phone' | 'address' | 'city' | 'region' | 'paymentMethod';
+type Field = 'fullName' | 'phone' | 'address' | 'city' | 'region';
 
 const MESSAGES: Record<Field, Record<string, string>> = {
   fullName: {
@@ -29,9 +29,6 @@ const MESSAGES: Record<Field, Record<string, string>> = {
   region: {
     required: 'Selecciona una región',
   },
-  paymentMethod: {
-    required: 'Selecciona un método de pago',
-  },
 };
 
 @Component({
@@ -51,16 +48,12 @@ export class CheckoutPage {
     'Magallanes y de la Antártica Chilena',
   ];
 
-  protected readonly paymentMethods = (Object.keys(PAYMENT_METHOD_LABELS) as PaymentMethod[])
-    .map(value => ({ value, label: PAYMENT_METHOD_LABELS[value] }));
-
   protected readonly form = inject(NonNullableFormBuilder).group({
     fullName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
     phone: ['', [Validators.required, Validators.pattern(/^9\d{8}$/)]],
     address: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(150)]],
     city: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(60)]],
     region: ['', Validators.required],
-    paymentMethod: ['' as PaymentMethod | '', Validators.required],
   });
   protected readonly placed = signal<Order | null>(null);
   protected readonly sending = signal(false);
@@ -92,7 +85,6 @@ export class CheckoutPage {
         city: value.city.trim(),
         region: value.region,
       },
-      paymentMethod: value.paymentMethod as PaymentMethod,
     }).subscribe({
       next: order => {
         this.sending.set(false);

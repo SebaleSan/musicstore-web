@@ -23,7 +23,6 @@
                     <th scope="col">Fecha</th>
                     <th scope="col">Cliente</th>
                     <th scope="col" class="d-none d-xl-table-cell text-center">Unidades</th>
-                    <th scope="col" class="d-none d-sm-table-cell">Pago</th>
                     <th scope="col" class="text-end">Total</th>
                     <th scope="col"><span class="visually-hidden">Acciones</span></th>
                   </tr>
@@ -38,7 +37,6 @@
                       </td>
                       <td>{{ order.username }}</td>
                       <td class="d-none d-xl-table-cell text-center">{{ units(order) }}</td>
-                      <td class="d-none d-sm-table-cell">{{ paymentLabels[order.paymentMethod] }}</td>
                       <td class="text-end text-nowrap">{{ order.total | currency: 'CLP' : 'symbol-narrow' : '1.0-0' }}</td>
                       <td class="text-end">
                         <button type="button" class="btn btn-sm btn-outline-dark text-nowrap" (click)="selected.set(order)"
@@ -93,7 +91,6 @@
               <p class="small mb-3">{{ order.shipping.city }}, {{ order.shipping.region }}</p>
 
               <h3 class="h6 fw-bold">Pago</h3>
-              <p class="small mb-0">{{ paymentLabels[order.paymentMethod] }}</p>
               <p class="small mb-0">Referencia {{ order.paymentReference }}</p>
             } @else {
               <p class="text-body-secondary text-center mb-0">Selecciona un pedido para ver su detalle.</p>

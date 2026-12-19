@@ -21,7 +21,6 @@ describe('OrderService', () => {
     const request: OrderRequest = {
       items: [{ albumId: 3, quantity: 1 }],
       shipping: order().shipping,
-      paymentMethod: 'CARD',
     };
 
     service.create(request).subscribe(created => expect(created).toEqual(order()));

@@ -1,7 +1,7 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { Order, PAYMENT_METHOD_LABELS } from '../../models/order';
+import { Order } from '../../models/order';
 import { OrderService } from '../../services/order.service';
 
 @Component({
@@ -15,7 +15,6 @@ export class AdminOrdersPage {
   protected readonly selected = signal<Order | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
-  protected readonly paymentLabels = PAYMENT_METHOD_LABELS;
 
   constructor() {
     inject(OrderService).findAll().subscribe({
