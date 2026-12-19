@@ -42,7 +42,7 @@
                   <div class="input-group has-validation">
                     <span class="input-group-text">+56</span>
                     <input id="phone" type="tel" class="form-control" formControlName="phone" inputmode="numeric"
-                      required pattern="9[0-9]{8}" maxlength="9" placeholder="912345678" autocomplete="tel-national"
+                      required pattern="9[0-9]{8}" maxlength="9" placeholder="912345678" autocomplete="tel"
                       [class.is-invalid]="error('phone')">
                     <div class="invalid-feedback">{{ error('phone') }}</div>
                   </div>
@@ -50,7 +50,7 @@
                 <div class="col-12">
                   <label for="address" class="form-label">Dirección</label>
                   <input id="address" type="text" class="form-control" formControlName="address"
-                    required minlength="5" maxlength="150" placeholder="Calle, número, depto." autocomplete="street-address"
+                    required minlength="5" maxlength="150" placeholder="Calle, número, depto." autocomplete="address-line1"
                     [class.is-invalid]="error('address')">
                   <div class="invalid-feedback">{{ error('address') }}</div>
                 </div>
