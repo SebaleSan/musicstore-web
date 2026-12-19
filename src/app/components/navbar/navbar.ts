@@ -26,6 +26,6 @@ export class Navbar {
   protected logout(): void {
     this.closeMenu();
     this.auth.logout();
-    this.router.navigateByUrl('/');
+    void this.router.navigateByUrl('/');
   }
 }
