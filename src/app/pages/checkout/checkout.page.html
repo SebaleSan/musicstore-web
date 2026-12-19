@@ -72,19 +72,6 @@
                   <div class="invalid-feedback">{{ error('region') }}</div>
                 </div>
               </div>
-              <fieldset class="mt-4">
-                <legend class="h5 fw-bold mb-3">Método de pago</legend>
-                @for (method of paymentMethods; track method.value) {
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" formControlName="paymentMethod" name="paymentMethod"
-                      [id]="'payment-' + method.value" [value]="method.value" [class.is-invalid]="error('paymentMethod')">
-                    <label class="form-check-label" [for]="'payment-' + method.value">{{ method.label }}</label>
-                  </div>
-                }
-                @if (error('paymentMethod'); as message) {
-                  <div class="invalid-feedback d-block">{{ message }}</div>
-                }
-              </fieldset>
               <p class="small text-body-secondary mt-4 mb-3">
                 Esta tienda no procesa pagos: la compra es una simulación y no se realizará ningún cobro.
               </p>

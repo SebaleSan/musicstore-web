@@ -77,7 +77,7 @@ El front aplica **Singleton** y **Observer**:
 | Carrito | Front | Arreglo en `localStorage`, una clave por usuario |
 | Compras | Microservicio `order` (`POST /api/orders`, `GET /api/orders/mine`) | No se guardan; "Mis compras" las consulta al abrir la pestaña |
 
-Al confirmar la compra, el microservicio `order` registra el pedido y descuenta el stock en `album`. Si falta stock o un álbum ya no existe, el checkout muestra el mensaje del servidor y el carrito se mantiene. El pago es simulado: se elige tarjeta o transferencia y el servidor genera una referencia de pago, sin pasarela ni cobro. La recuperación de contraseña también es simulada y no envía correos.
+Al confirmar la compra, el microservicio `order` registra el pedido y descuenta el stock en `album`. Si falta stock o un álbum ya no existe, el checkout muestra el mensaje del servidor y el carrito se mantiene. El pago es simulado: el servidor genera una referencia de pago, sin pasarela ni cobro. La recuperación de contraseña también es simulada y no envía correos.
 
 ### Validaciones
 

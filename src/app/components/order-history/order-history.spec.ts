@@ -23,12 +23,11 @@ describe('OrderHistory', () => {
     return fixture.nativeElement;
   }
 
-  it('should list the orders with their covers and payment', async () => {
+  it('should list the orders with their covers and payment reference', async () => {
     const element = await render(of([order()]), of([album({ idAlbum: 3, coverArt: '/covers/uroboros.jpg' })]));
 
     expect(element.textContent).toContain('Pedido N° 1');
-    expect(element.textContent).toContain('Tarjeta');
-    expect(element.textContent).toContain('PAY-WM73ZLWT');
+    expect(element.textContent).toContain('Referencia PAY-WM73ZLWT');
     expect(element.querySelector('img')?.getAttribute('src')).toBe('/covers/uroboros.jpg');
     expect(element.querySelectorAll('.thumb-empty')).toHaveLength(1);
   });

@@ -9,7 +9,7 @@ import { AdminOrdersPage } from './admin-orders.page';
 describe('AdminOrdersPage', () => {
   let fixture: ComponentFixture<AdminOrdersPage>;
   let page: any;
-  const orders = [order({ id: 2, username: 'user2', paymentMethod: 'TRANSFER' }), order()];
+  const orders = [order({ id: 2, username: 'user2' }), order()];
 
   async function render(source: Observable<Order[]>): Promise<HTMLElement> {
     TestBed.configureTestingModule({ imports: [AdminOrdersPage], providers: [{ provide: OrderService, useValue: { findAll: () => source } }] });
@@ -19,12 +19,11 @@ describe('AdminOrdersPage', () => {
     return fixture.nativeElement;
   }
 
-  it('should list every order with its customer and payment', async () => {
+  it('should list every order with its customer', async () => {
     const element = await render(of(orders));
 
     expect(element.textContent).toContain('Pedidos (2)');
     expect(element.textContent).toContain('user2');
-    expect(element.textContent).toContain('Transferencia');
     expect(element.textContent).toContain('Selecciona un pedido para ver su detalle');
   });
 

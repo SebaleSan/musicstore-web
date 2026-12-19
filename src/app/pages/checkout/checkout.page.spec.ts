@@ -40,11 +40,7 @@ describe('CheckoutPage', () => {
     localStorage.clear();
   });
 
-  it('should offer card and transfer as payment methods', () => {
-    expect(page.paymentMethods).toEqual([
-      { value: 'CARD', label: 'Tarjeta' },
-      { value: 'TRANSFER', label: 'Transferencia' },
-    ]);
+  it('should offer the 16 regions of Chile', () => {
     expect(page.regions).toHaveLength(16);
   });
 
@@ -55,7 +51,7 @@ describe('CheckoutPage', () => {
 
     expect(page.error('fullName')).toBe('El nombre es obligatorio');
     expect(page.error('phone')).toBe('El teléfono es obligatorio');
-    expect(page.error('paymentMethod')).toBe('Selecciona un método de pago');
+    expect(page.error('region')).toBe('Selecciona una región');
     expect(create).not.toHaveBeenCalled();
   });
 
@@ -79,7 +75,7 @@ describe('CheckoutPage', () => {
 
   it('should place the order with trimmed shipping data and empty the cart', async () => {
     create.mockReturnValue(of(order({ id: 7, paymentReference: 'PAY-ABCD2345' })));
-    page.form.setValue({ ...shipping, paymentMethod: 'TRANSFER' });
+    page.form.setValue(shipping);
 
     page.submit();
     await fixture.whenStable();
@@ -93,7 +89,6 @@ describe('CheckoutPage', () => {
         city: 'Santiago',
         region: 'Metropolitana de Santiago',
       },
-      paymentMethod: 'TRANSFER',
     });
     expect(cart.count()).toBe(0);
     expect(fixture.nativeElement.textContent).toContain('Pedido N° 7');
@@ -109,7 +104,7 @@ describe('CheckoutPage', () => {
     [503, null, 'No se pudo conectar con el servidor. Intenta más tarde'],
   ])('should keep the cart and explain a %i response', async (status, error, text) => {
     create.mockReturnValue(throwError(() => new HttpErrorResponse({ status, error })));
-    page.form.setValue({ ...shipping, paymentMethod: 'CARD' });
+    page.form.setValue(shipping);
 
     page.submit();
     await fixture.whenStable();
@@ -125,7 +120,7 @@ describe('CheckoutPage', () => {
       status: 400,
       error: { message: 'Solicitud inválida', fields: { 'shipping.region': 'La región no es válida' } },
     })));
-    page.form.setValue({ ...shipping, paymentMethod: 'CARD' });
+    page.form.setValue(shipping);
 
     page.submit();
     await fixture.whenStable();
@@ -136,7 +131,7 @@ describe('CheckoutPage', () => {
 
   it('should use a default message for a bad request without details', () => {
     create.mockReturnValue(throwError(() => new HttpErrorResponse({ status: 400 })));
-    page.form.setValue({ ...shipping, paymentMethod: 'CARD' });
+    page.form.setValue(shipping);
 
     page.submit();
 
