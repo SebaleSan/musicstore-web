@@ -43,7 +43,6 @@ export function order(overrides: Partial<Order> = {}): Order {
     username: 'user1',
     orderDate: '2026-12-11T22:05:00Z',
     total: 77980,
-    paymentMethod: 'CARD',
     paymentReference: 'PAY-WM73ZLWT',
     shipping: {
       fullName: 'Ana Pérez',
